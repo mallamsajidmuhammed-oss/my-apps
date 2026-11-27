@@ -1,0 +1,23 @@
+
+{
+  "id": "./",
+  "name": "MY APPS - Personal Launcher",
+  "short_name": "MY APPS",
+  "description": "My Personal Application Center",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101522",
+  "theme_color": "#101522",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

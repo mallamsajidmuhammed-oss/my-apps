@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<meta name="description" content="My Personal Application Center">
+<title>MY APPS | Personal Launcher</title>
+
+<style>
+*{
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body{
+ background:#101522;
+ color:#ffffff;
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+
+header{
+ padding:32px 18px 25px;
+ text-align:center;
+ background:linear-gradient(145deg,#1d304b,#101522);
+ border-bottom:1px solid #b99a4b;
+}
+
+.logo{
+ width:75px;
+ height:75px;
+ border:2px solid #d7b75d;
+ border-radius:22px;
+ margin:0 auto 14px;
+ display:grid;
+ place-items:center;
+ font-size:38px;
+ background:#202e43;
+ box-shadow:0 5px 25px #0008;
+}
+
+h1{
+ color:#e8c66c;
+ font-size:32px;
+ letter-spacing:3px;
+ margin-bottom:7px;
+}
+
+.subtitle{
+ color:#b8c0ce;
+ font-size:12px;
+ letter-spacing:2px;
+}
+
+.counter{
+ display:inline-block;
+ margin-top:16px;
+ padding:9px 19px;
+ border:1px solid #9b8145;
+ border-radius:25px;
+ color:#e8c66c;
+ font-size:12px;
+ letter-spacing:1px;
+}
+
+main{
+ padding:22px 15px 35px;
+ max-width:700px;
+ margin:auto;
+}
+
+.section-title{
+ color:#e8c66c;
+ font-size:18px;
+ margin:10px 0 17px;
+ font-weight:bold;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px;
+}
+
+.app{
+ background:linear-gradient(145deg,#202c40,#192234);
+ border:1px solid #344158;
+ border-radius:19px;
+ padding:19px 12px;
+ text-align:center;
+ transition:.2s;
+ box-shadow:0 5px 14px #0003;
+}
+
+.app:active{
+ transform:scale(.97);
+}
+
+.app-icon{
+ width:65px;
+ height:65px;
+ border-radius:19px;
+ background:#293951;
+ margin:0 auto 13px;
+ display:grid;
+ place-items:center;
+ font-size:35px;
+ border:1px solid #45536a;
+}
+
+.app h3{
+ font-size:15px;
+ margin:6px 0;
+ color:#f3d37d;
+ overflow-wrap:anywhere;
+}
+
+.app p{
+ font-size:11px;
+ color:#aeb9c9;
+ min-height:30px;
+ line-height:1.5;
+ margin:7px 0 12px;
+}
+
+button{
+ cursor:pointer;
+ font-family:inherit;
+}
+
+.open-btn{
+ border:0;
+ border-radius:10px;
+ padding:11px 8px;
+ background:linear-gradient(135deg,#f0d17b,#c39c43);
+ color:#182033;
+ font-weight:bold;
+ width:100%;
+ font-size:12px;
+}
+
+.edit-btn,.delete-btn{
+ border:1px solid #48566b;
+ border-radius:9px;
+ padding:9px 5px;
+ background:#29364a;
+ color:#dce4ef;
+ width:100%;
+ margin-top:8px;
+ font-size:11px;
+}
+
+.delete-btn{
+ background:#713c45;
+ border-color:#8b515a;
+ color:white;
+}
+
+.add-area{
+ margin-top:28px;
+ padding:20px;
+ background:#1b2739;
+ border:1px solid #8c7541;
+ border-radius:18px;
+}
+
+.add-area label{
+ display:block;
+ color:#e8c66c;
+ font-size:12px;
+ margin:13px 0 6px;
+}
+
+input{
+ width:100%;
+ padding:14px;
+ background:#101a29;
+ border:1px solid #48566b;
+ color:white;
+ border-radius:10px;
+ font-size:14px;
+ outline:none;
+}
+
+input:focus{
+ border-color:#d8b75c;
+}
+
+.add-btn{
+ border:0;
+ border-radius:11px;
+ padding:14px;
+ background:linear-gradient(135deg,#f0d17b,#c39c43);
+ color:#182033;
+ font-weight:bold;
+ width:100%;
+ margin-top:18px;
+ font-size:14px;
+}
+
+.info{
+ margin-top:18px;
+ padding:14px;
+ background:#202b3b;
+ border-radius:12px;
+ color:#bac4d2;
+ font-size:11px;
+ line-height:1.8;
+}
+
+.empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:30px 10px;
+ color:#9ba8ba;
+ border:1px dashed #45536a;
+ border-radius:15px;
+}
+
+footer{
+ text-align:center;
+ padding:24px 10px;
+ color:#c7a955;
+ font-size:11px;
+ line-height:2;
+ border-top:1px solid #30394a;
+}
+
+@media(min-width:550px){
+ .grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">📱</div>
+
+ <h1>MY APPS</h1>
+
+ <div class="subtitle">
+ MY PERSONAL APPLICATION CENTER
+ </div>
+
+ <div class="counter" id="counter">
+  0 APPLICATIONS
+ </div>
+
+</header>
+
+<main>
+
+ <div class="section-title">
+  ✦ MY APPLICATIONS
+ </div>
+
+ <div class="grid" id="apps"></div>
+
+ <section class="add-area">
+
+  <div class="section-title">
+   + ADD NEW APPLICATION
+  </div>
+
+  <label for="appName">Application Name</label>
+  <input id="appName"
+   placeholder="Enter application name">
+
+  <label for="appIcon">Application Icon (Emoji)</label>
+  <input id="appIcon"
+   placeholder="Example: 📚">
+
+  <label for="appUrl">Application URL or HTML Path</label>
+  <input id="appUrl"
+   placeholder="Example: ../MyApp/index.html">
+
+  <label for="appDesc">Short Description</label>
+  <input id="appDesc"
+   placeholder="Enter a short description">
+
+  <button class="add-btn" onclick="addApp()">
+   + SAVE APPLICATION
+  </button>
+
+  <div class="info">
+   <strong>NOTE:</strong><br>
+   Your applications will be saved in this browser.
+   Make sure the application URL or file path is correct.
+   Installed Android apps may require additional Android integration.
+  </div>
+
+ </section>
+
+</main>
+
+<footer>
+ MY APPS © 2026
+ <br>
+ DESIGNED FOR MALLAM SAJID MUHAMMED
+ <br>
+ ALL MY APPLICATIONS IN ONE PLACE
+</footer>
+
+<script>
+
+const defaultApps = [
+
+ {
+  id:1,
+  name:"Arsh Se Farsh",
+  icon:"📖",
+  desc:"Pakistan History & Documentary Book",
+  url:""
+ },
+
+ {
+  id:2,
+  name:"AL-JAMI'AH",
+  icon:"📚",
+  desc:"Islamic & General Digital Library",
+  url:""
+ },
+
+ {
+  id:3,
+  name:"ScrimsonSphere",
+  icon:"❤️",
+  desc:"Social Communication Application",
+  url:""
+ },
+
+ {
+  id:4,
+  name:"IQRA WORLD",
+  icon:"🎓",
+  desc:"Children's Learning Application",
+  url:""
+ },
+
+ {
+  id:5,
+  name:"Al-Bayan 3D",
+  icon:"🕌",
+  desc:"Quranic Learning Application",
+  url:""
+ }
+
+];
+
+let apps;
+
+try{
+ const saved=localStorage.getItem("MY_APPS_DATA");
+ apps=saved ? JSON.parse(saved) : defaultApps;
+ if(!Array.isArray(apps)) apps=defaultApps;
+}catch(e){
+ apps=defaultApps;
+}
+
+function save(){
+
+ localStorage.setItem(
+  "MY_APPS_DATA",
+  JSON.stringify(apps)
+ );
+
+ render();
+
+}
+
+function render(){
+
+ const box=document.getElementById("apps");
+
+ box.innerHTML="";
+
+ document.getElementById("counter").textContent=
+ apps.length+" APPLICATIONS";
+
+ if(apps.length===0){
+
+  box.innerHTML=
+  '<div class="empty">No applications added yet.</div>';
+
+  return;
+ }
+
+ apps.forEach(app=>{
+
+  const card=document.createElement("div");
+  card.className="app";
+
+  const icon=document.createElement("div");
+  icon.className="app-icon";
+  icon.textContent=app.icon || "📱";
+
+  const title=document.createElement("h3");
+  title.textContent=app.name;
+
+  const desc=document.createElement("p");
+  desc.textContent=app.desc || "My Application";
+
+  const open=document.createElement("button");
+  open.className="open-btn";
+  open.textContent=app.url ?
+   "OPEN APPLICATION" : "ADD APPLICATION LINK";
+
+  open.onclick=()=>{
+
+   if(app.url){
+
+    if(/^(https?:|mailto:)/i.test(app.url)){
+     window.open(app.url,"_blank");
+    }else{
+     window.location.href=app.url;
+    }
+
+   }else{
+
+    const url=prompt(
+     "Enter the correct URL or HTML file path:"
+    );
+
+    if(url && url.trim()){
+     app.url=url.trim();
+     save();
+    }
+
+   }
+
+  };
+
+  const edit=document.createElement("button");
+  edit.className="edit-btn";
+  edit.textContent="EDIT APPLICATION";
+
+  edit.onclick=()=>{
+
+   const name=prompt("Application name:",app.name);
+   if(name===null) return;
+
+   const url=prompt("Application URL:",app.url);
+   if(url===null) return;
+
+   const description=prompt(
+    "Application description:",app.desc
+   );
+   if(description===null) return;
+
+   const iconValue=prompt(
+    "Application icon:",app.icon
+   );
+   if(iconValue===null) return;
+
+   app.name=name.trim() || app.name;
+   app.url=url.trim();
+   app.desc=description.trim();
+   app.icon=iconValue.trim() || "📱";
+
+   save();
+
+  };
+
+  const del=document.createElement("button");
+  del.className="delete-btn";
+  del.textContent="REMOVE APPLICATION";
+
+  del.onclick=()=>{
+
+   if(confirm(
+    "Remove "+app.name+" from MY APPS?"
+   )){
+
+    apps=apps.filter(a=>a.id!==app.id);
+    save();
+
+   }
+
+  };
+
+  card.append(
+   icon,
+   title,
+   desc,
+   open,
+   edit,
+   del
+  );
+
+  box.appendChild(card);
+
+ });
+
+}
+
+function addApp(){
+
+ const name=document.getElementById("appName").value.trim();
+ const icon=document.getElementById("appIcon").value.trim() || "📱";
+ const url=document.getElementById("appUrl").value.trim();
+ const desc=document.getElementById("appDesc").value.trim();
+
+ if(!name || !url){
+
+  alert("Please enter the application name and URL.");
+  return;
+
+ }
+
+ apps.push({
+
+  id:Date.now(),
+  name:name,
+  icon:icon,
+  url:url,
+  desc:desc
+
+ });
+
+ save();
+
+ document.getElementById("appName").value="";
+ document.getElementById("appIcon").value="";
+ document.getElementById("appUrl").value="";
+ document.getElementById("appDesc").value="";
+
+ alert("Application successfully added!");
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
